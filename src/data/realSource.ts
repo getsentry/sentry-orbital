@@ -81,8 +81,9 @@ export function wireToEvent(w: Wire): TelemetryEvent | null {
  * SSE client for the Go fanout.
  *
  * Caveats worth knowing before reading any number off this feed:
- *  - The producer samples at 5% (ORBITAL_SAMPLE_RATE), and the Go service
- *    rate-limits again to ~50/s. Counts are a floor, not a measurement.
+ *  - The producer samples at 2% (getsentry's `orbital.sample-rate` option,
+ *    mirrored in config.producerSampleRate), and the Go service rate-limits
+ *    again to ~50/s. Counts are a floor, not a measurement.
  *  - UDP is lossy and unordered; drops are invisible to us.
  *  - There is no category in the payload. Everything is tagged `error` because
  *    the renderer requires a value and `event_accepted` is ingestion — which

@@ -110,6 +110,13 @@ So the zones are relative to this stream's own recent peak, not to any absolute
 notion of "busy" — red means *as loud as it has lately been*, which is the only
 threshold the client can honestly know.
 
+Under the gauge, two lines say what the numbers are a sample of: roughly 2% of
+Sentry's error events, so real volume is at least fifty times what the card
+shows. Without them the count and the rate read as Sentry's total traffic, and
+a figure like 40 a second looks wrong rather than sampled. The percentage comes
+from `producerSampleRate` in `src/config.ts`, a copy of getsentry's
+`orbital.sample-rate` option, and has to be kept in step with it by hand.
+
 ## Event stream
 
 Bottom of the right-hand column, ten rows deep. One row arrives per data tick,

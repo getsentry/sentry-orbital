@@ -49,6 +49,11 @@ export const config = {
   // times that, which is real money on a phone.
   maxPulses: 16384,
 
+  /** Share of accepted error events the producer forwards to this feed. A copy
+   *  of getsentry's `orbital.sample-rate` option, which the client cannot read —
+   *  update it here when that option changes, or the on-screen disclosure lies. */
+  producerSampleRate: 0.02,
+
   // Presentation
   globeRadius: 1,
 
